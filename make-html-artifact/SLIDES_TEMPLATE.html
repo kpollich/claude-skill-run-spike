@@ -1,0 +1,929 @@
+<!doctype html>
+<!--
+  make-html-artifact SLIDES TEMPLATE
+  ============================================================
+  HOW TO USE THIS FILE:
+
+  1. COPY the entire <style> block verbatim into your output HTML.
+     Do NOT edit token values.
+  2. REPLACE the .slide-deck content with your slides.
+     Use SLIDES_PATTERNS.md for slide layout recipes.
+  3. UPDATE the <title> and .slide-header-title.
+  4. Set the total slide count in data-total on .slide-deck.
+  5. Add Prism CDN scripts only if slides contain code blocks.
+  6. Add Mermaid CDN script only if slides contain diagrams.
+
+  TOKENS sourced from:
+  packages/eui-theme-borealis/src/eui_theme_borealis_light.json
+  packages/eui-theme-borealis/src/eui_theme_borealis_dark.json
+  (github.com/elastic/eui, Borealis theme)
+  ============================================================
+-->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><!-- DECK TITLE --></title>
+  <style>
+    /* =====================================================
+       EUI BOREALIS DESIGN TOKENS
+       ===================================================== */
+
+    :root {
+      --eui-color-primary:          #0B64DD;
+      --eui-color-accent:           #BC1E70;
+      --eui-color-accent-secondary: #008B87;
+      --eui-color-success:          #008A5E;
+      --eui-color-warning:          #FACB3D;
+      --eui-color-danger:           #C61E25;
+
+      --eui-page-bg:                #F6F9FC;
+      --eui-bg-plain:               #FFFFFF;
+      --eui-bg-subdued:             #F6F9FC;
+
+      --eui-panel-plain:            #FFFFFF;
+      --eui-panel-subdued:          #F6F9FC;
+      --eui-panel-primary:          #F1F6FF;
+      --eui-panel-success:          #E9FFF7;
+      --eui-panel-warning:          #FFF7E2;
+      --eui-panel-danger:           #FFF3F1;
+      --eui-panel-accent:           #FFF0F8;
+
+      --eui-color-text:             #1D2A3E;
+      --eui-color-title:            #111C2C;
+      --eui-color-text-subdued:     #516381;
+      --eui-color-link:             #0B64DD;
+
+      --eui-color-text-primary:     #1750BA;
+      --eui-color-text-success:     #09724D;
+      --eui-color-text-warning:     #6A4906;
+      --eui-color-text-danger:      #A71627;
+      --eui-color-text-accent:      #A11262;
+
+      --eui-border-color:           #E3E8F2;
+      --eui-border-plain:           #CAD3E2;
+      --eui-border-radius:          4px;
+
+      --eui-size-xs:   4px;
+      --eui-size-s:    8px;
+      --eui-size-m:   12px;
+      --eui-size:     16px;
+      --eui-size-l:   24px;
+      --eui-size-xl:  32px;
+      --eui-size-xxl: 40px;
+
+      --eui-font-family:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
+      --eui-code-font-family: 'Roboto Mono', 'Consolas', 'Menlo', 'Courier', monospace;
+
+      --eui-font-size-xs:  12px;
+      --eui-font-size-s:   14px;
+      --eui-font-size:     14px;
+      --eui-font-size-m:   16px;
+      --eui-font-size-l:   20px;
+      --eui-font-size-xl:  24px;
+      --eui-font-size-xxl: 30px;
+
+      --eui-font-weight-regular:  400;
+      --eui-font-weight-medium:   450;
+      --eui-font-weight-semibold: 500;
+      --eui-font-weight-bold:     600;
+
+      --eui-shadow-xs:
+        0px 0px 2px 0px hsl(216.67deg 29.51% 23.92% / 0.16),
+        0px 1px 4px 0px hsl(216.67deg 29.51% 23.92% / 0.06),
+        0px 2px 8px 0px hsl(216.67deg 29.51% 23.92% / 0.04);
+      --eui-shadow-s:
+        0px 0px 2px 0px hsl(216.67deg 29.51% 23.92% / 0.16),
+        0px 2px 7px 0px hsl(216.67deg 29.51% 23.92% / 0.08),
+        0px 4px 11px 0px hsl(216.67deg 29.51% 23.92% / 0.05);
+
+      /* Slide-specific: accent strip color for content slides */
+      --slide-accent-strip: var(--eui-color-primary);
+    }
+
+    [data-theme="dark"] {
+      --eui-color-primary:          #61A2FF;
+      --eui-color-accent:           #EE72A6;
+      --eui-color-accent-secondary: #16C5C0;
+      --eui-color-success:          #24C292;
+      --eui-color-warning:          #FACB3D;
+      --eui-color-danger:           #F6726A;
+
+      --eui-page-bg:                #07101F;
+      --eui-bg-plain:               #0B1628;
+      --eui-bg-subdued:             #07101F;
+
+      --eui-panel-plain:            #0B1628;
+      --eui-panel-subdued:          #07101F;
+      --eui-panel-primary:          #0A2342;
+      --eui-panel-success:          #092A26;
+      --eui-panel-warning:          #2C2721;
+      --eui-panel-danger:           #351721;
+      --eui-panel-accent:           #351725;
+
+      --eui-color-text:             #CAD3E2;
+      --eui-color-title:            #E3E8F2;
+      --eui-color-text-subdued:     #98A8C3;
+      --eui-color-link:             #61A2FF;
+
+      --eui-color-text-primary:     #61A2FF;
+      --eui-color-text-success:     #24C292;
+      --eui-color-text-warning:     #FCD883;
+      --eui-color-text-danger:      #F6726A;
+      --eui-color-text-accent:      #EE72A6;
+
+      --eui-border-color:           #2B394F;
+      --eui-border-plain:           #485975;
+
+      --eui-shadow-xs:
+        0px 1px 4px 0px hsla(0, 0%, 0%, 0.40),
+        0px 2px 8px 0px hsla(0, 0%, 0%, 0.24);
+      --eui-shadow-s:
+        0px 2px 7px 0px hsla(0, 0%, 0%, 0.46),
+        0px 4px 11px 0px hsla(0, 0%, 0%, 0.26);
+    }
+
+    /* =====================================================
+       BASE RESET
+       ===================================================== */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--eui-font-family);
+      font-size: var(--eui-font-size);
+      background: var(--eui-page-bg);
+      color: var(--eui-color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--eui-color-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    p {
+      line-height: 1.65;
+      color: var(--eui-color-text);
+    }
+    p + p { margin-top: var(--eui-size-m); }
+
+    ul, ol {
+      padding-left: var(--eui-size-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--eui-size-s);
+    }
+
+    li {
+      font-size: var(--eui-font-size-m);
+      line-height: 1.5;
+      color: var(--eui-color-text);
+    }
+
+    /* =====================================================
+       HEADER BAR
+       ===================================================== */
+
+    .slide-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 44px;
+      background: var(--eui-bg-plain);
+      border-bottom: 1px solid var(--eui-border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--eui-size-l);
+      gap: var(--eui-size-m);
+    }
+
+    .slide-header-title {
+      font-size: var(--eui-font-size-s);
+      font-weight: var(--eui-font-weight-semibold);
+      color: var(--eui-color-text-subdued);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-header-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--eui-size-s);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       PROGRESS BAR
+       ===================================================== */
+
+    .slide-progress-bar {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      height: 3px;
+      background: var(--eui-color-primary);
+      transition: width 0.3s ease;
+      z-index: 201;
+      width: 0%;
+    }
+
+    /* =====================================================
+       SLIDE DECK CONTAINER
+       ===================================================== */
+
+    .slide-deck {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      right: 0;
+      bottom: 60px;
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       INDIVIDUAL SLIDES
+       ===================================================== */
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: var(--eui-size-xxl) 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--eui-page-bg);
+
+      /* Hidden state: waiting to enter from right */
+      opacity: 0;
+      transform: translateX(48px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+
+    .slide.is-behind {
+      /* Exiting to the left */
+      opacity: 0;
+      transform: translateX(-48px);
+    }
+
+    /* Constrain content width for readability */
+    .slide-inner {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* =====================================================
+       SLIDE LAYOUTS
+       ===================================================== */
+
+    /* Title slide: centered, hero treatment */
+    .slide--title {
+      align-items: center;
+      text-align: center;
+      background: var(--eui-bg-plain);
+    }
+
+    .slide--title .slide-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--eui-size-l);
+    }
+
+    .slide--title .slide-eyebrow {
+      font-size: var(--eui-font-size-s);
+      font-weight: var(--eui-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eui-color-primary);
+    }
+
+    .slide--title h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-title);
+      line-height: 1.15;
+    }
+
+    .slide--title .slide-subtitle {
+      font-size: var(--eui-font-size-l);
+      color: var(--eui-color-text-subdued);
+      line-height: 1.5;
+      max-width: 600px;
+    }
+
+    .slide--title .slide-meta {
+      font-size: var(--eui-font-size-s);
+      color: var(--eui-color-text-subdued);
+    }
+
+    /* Section divider slide: accent-colored background */
+    .slide--section {
+      background: var(--eui-panel-primary);
+    }
+
+    [data-theme="dark"] .slide--section {
+      background: var(--eui-panel-primary);
+    }
+
+    .slide--section .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--eui-size-m);
+    }
+
+    .slide--section .slide-section-label {
+      font-size: var(--eui-font-size-s);
+      font-weight: var(--eui-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eui-color-primary);
+    }
+
+    .slide--section h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-title);
+      line-height: 1.2;
+    }
+
+    /* Content slide: left-aligned, accent strip on heading */
+    .slide--content .slide-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--eui-size-l);
+    }
+
+    .slide--content .slide-heading {
+      display: flex;
+      flex-direction: column;
+      gap: var(--eui-size-xs);
+    }
+
+    .slide--content .slide-label {
+      font-size: var(--eui-font-size-xs);
+      font-weight: var(--eui-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eui-color-text-subdued);
+    }
+
+    .slide--content h2 {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-title);
+      line-height: 1.25;
+      padding-left: var(--eui-size-m);
+      border-left: 4px solid var(--slide-accent-strip);
+    }
+
+    .slide--content .slide-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--eui-size-m);
+      font-size: var(--eui-font-size-m);
+      line-height: 1.65;
+    }
+
+    /* Two-column content slide */
+    .slide--two-col .slide-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--eui-size-l);
+    }
+
+    .slide--two-col .slide-col-label {
+      font-size: var(--eui-font-size-xs);
+      font-weight: var(--eui-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eui-color-text-subdued);
+      margin-bottom: var(--eui-size-s);
+    }
+
+    /* Stat slide */
+    .slide--stats .slide-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--eui-size-xl);
+    }
+
+    .slide--stats .slide-stat-number {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-primary);
+      line-height: 1;
+    }
+
+    .slide--stats .slide-stat-label {
+      font-size: var(--eui-font-size-s);
+      font-weight: var(--eui-font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--eui-color-text-subdued);
+      margin-top: var(--eui-size-xs);
+    }
+
+    .slide--stats .slide-stat-note {
+      font-size: var(--eui-font-size-s);
+      color: var(--eui-color-text-subdued);
+      margin-top: var(--eui-size-xs);
+    }
+
+    /* Quote/emphasis slide */
+    .slide--quote {
+      background: var(--eui-bg-plain);
+    }
+
+    .slide--quote .slide-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--eui-size-l);
+    }
+
+    .slide--quote blockquote {
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: var(--eui-font-weight-medium);
+      color: var(--eui-color-title);
+      line-height: 1.45;
+      border-left: 5px solid var(--eui-color-primary);
+      padding-left: var(--eui-size-l);
+      max-width: 750px;
+    }
+
+    .slide--quote .slide-attribution {
+      font-size: var(--eui-font-size-m);
+      color: var(--eui-color-text-subdued);
+      padding-left: calc(var(--eui-size-l) + 5px);
+    }
+
+    /* Closing slide */
+    .slide--closing {
+      align-items: center;
+      text-align: center;
+      background: var(--eui-bg-plain);
+    }
+
+    .slide--closing .slide-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--eui-size-l);
+    }
+
+    .slide--closing h2 {
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-title);
+    }
+
+    .slide--closing .slide-closing-body {
+      font-size: var(--eui-font-size-l);
+      color: var(--eui-color-text-subdued);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       REUSABLE PANEL INSIDE SLIDES
+       ===================================================== */
+
+    .slide-panel {
+      background: var(--eui-panel-plain);
+      border: 1px solid var(--eui-border-color);
+      border-radius: var(--eui-border-radius);
+      padding: var(--eui-size-l);
+    }
+
+    .slide-panel--primary { background: var(--eui-panel-primary); }
+    .slide-panel--success { background: var(--eui-panel-success); }
+    .slide-panel--warning { background: var(--eui-panel-warning); }
+    .slide-panel--danger  { background: var(--eui-panel-danger); }
+    .slide-panel--subdued { background: var(--eui-panel-subdued); }
+
+    .slide-panel-title {
+      font-size: var(--eui-font-size-m);
+      font-weight: var(--eui-font-weight-bold);
+      color: var(--eui-color-title);
+      margin-bottom: var(--eui-size-s);
+    }
+
+    /* =====================================================
+       CALLOUT INSIDE SLIDES
+       ===================================================== */
+
+    .slide-callout {
+      padding: var(--eui-size-m) var(--eui-size-l);
+      border-left: 4px solid;
+      border-radius: var(--eui-border-radius);
+    }
+
+    .slide-callout-title {
+      font-size: var(--eui-font-size-m);
+      font-weight: var(--eui-font-weight-bold);
+      margin-bottom: var(--eui-size-xs);
+    }
+
+    .slide-callout--info    { background: var(--eui-panel-primary); border-left-color: var(--eui-color-primary); }
+    .slide-callout--success { background: var(--eui-panel-success); border-left-color: var(--eui-color-success); }
+    .slide-callout--warning { background: var(--eui-panel-warning); border-left-color: var(--eui-color-warning); }
+    .slide-callout--danger  { background: var(--eui-panel-danger);  border-left-color: var(--eui-color-danger); }
+
+    .slide-callout--info    .slide-callout-title { color: var(--eui-color-text-primary); }
+    .slide-callout--success .slide-callout-title { color: var(--eui-color-text-success); }
+    .slide-callout--warning .slide-callout-title { color: var(--eui-color-text-warning); }
+    .slide-callout--danger  .slide-callout-title { color: var(--eui-color-text-danger); }
+
+    /* =====================================================
+       BADGE INSIDE SLIDES
+       ===================================================== */
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--eui-font-size-xs);
+      font-weight: var(--eui-font-weight-semibold);
+      padding: 2px var(--eui-size-s);
+      border-radius: 3px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .slide-badge--primary { background: var(--eui-panel-primary); color: var(--eui-color-text-primary); }
+    .slide-badge--success { background: var(--eui-panel-success); color: var(--eui-color-text-success); }
+    .slide-badge--warning { background: var(--eui-panel-warning); color: var(--eui-color-text-warning); }
+    .slide-badge--danger  { background: var(--eui-panel-danger);  color: var(--eui-color-text-danger); }
+    .slide-badge--neutral { background: var(--eui-bg-subdued);    color: var(--eui-color-text-subdued); border: 1px solid var(--eui-border-color); }
+
+    /* =====================================================
+       TABLE INSIDE SLIDES
+       ===================================================== */
+
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--eui-font-size-s);
+    }
+
+    .slide-table th {
+      text-align: left;
+      font-size: var(--eui-font-size-xs);
+      font-weight: var(--eui-font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--eui-color-text-subdued);
+      padding: var(--eui-size-s) var(--eui-size-m);
+      border-bottom: 2px solid var(--eui-border-plain);
+    }
+
+    .slide-table td {
+      padding: var(--eui-size-s) var(--eui-size-m);
+      border-bottom: 1px solid var(--eui-border-color);
+      vertical-align: top;
+    }
+
+    .slide-table tr:last-child td { border-bottom: none; }
+
+    /* =====================================================
+       CODE INSIDE SLIDES
+       ===================================================== */
+
+    pre, code { font-family: var(--eui-code-font-family); }
+
+    code:not([class]) {
+      font-size: 0.875em;
+      background: var(--eui-bg-subdued);
+      border: 1px solid var(--eui-border-color);
+      border-radius: 3px;
+      padding: 0.1em 0.35em;
+      color: var(--eui-color-text);
+    }
+
+    pre[class*="language-"] {
+      background: var(--eui-bg-subdued);
+      border: 1px solid var(--eui-border-color);
+      border-radius: var(--eui-border-radius);
+      padding: var(--eui-size-l);
+      overflow-x: auto;
+      font-size: var(--eui-font-size-s);
+      line-height: 1.6;
+    }
+
+    code[class*="language-"] {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+      color: var(--eui-color-text);
+    }
+
+    .token.comment,
+    .token.prolog,
+    .token.doctype,
+    .token.cdata               { color: var(--eui-color-text-subdued); font-style: italic; }
+    .token.punctuation         { color: var(--eui-color-text); }
+    .token.property,
+    .token.tag,
+    .token.deleted             { color: var(--eui-color-text-danger); }
+    .token.boolean,
+    .token.number              { color: var(--eui-color-accent); }
+    .token.selector,
+    .token.attr-name,
+    .token.string,
+    .token.char,
+    .token.builtin,
+    .token.inserted            { color: var(--eui-color-text-success); }
+    .token.atrule,
+    .token.attr-value,
+    .token.function,
+    .token.class-name          { color: var(--eui-color-text-primary); }
+    .token.keyword             { color: var(--eui-color-primary); font-weight: var(--eui-font-weight-semibold); }
+    .token.regex,
+    .token.important,
+    .token.operator,
+    .token.variable            { color: var(--eui-color-accent-secondary); }
+    .token.entity,
+    .token.url                 { color: var(--eui-color-link); }
+
+    /* =====================================================
+       MERMAID
+       ===================================================== */
+
+    .mermaid {
+      background: var(--eui-panel-plain);
+      border: 1px solid var(--eui-border-color);
+      border-radius: var(--eui-border-radius);
+      padding: var(--eui-size-l);
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    /* =====================================================
+       FOOTER CONTROLS
+       ===================================================== */
+
+    .slide-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--eui-bg-plain);
+      border-top: 1px solid var(--eui-border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--eui-size-l);
+      z-index: 200;
+    }
+
+    .slide-nav-btn {
+      background: none;
+      border: 1px solid var(--eui-border-color);
+      border-radius: var(--eui-border-radius);
+      padding: var(--eui-size-xs) var(--eui-size-m);
+      cursor: pointer;
+      font-size: var(--eui-font-size-s);
+      font-family: var(--eui-font-family);
+      color: var(--eui-color-text);
+      line-height: 1.5;
+      min-width: 80px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .slide-nav-btn:hover {
+      background: var(--eui-bg-subdued);
+      border-color: var(--eui-border-plain);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: var(--eui-font-size-s);
+      font-weight: var(--eui-font-weight-semibold);
+      color: var(--eui-color-text-subdued);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--eui-border-color);
+      border-radius: var(--eui-border-radius);
+      padding: 3px var(--eui-size-s);
+      cursor: pointer;
+      font-size: var(--eui-font-size-xs);
+      font-family: var(--eui-font-family);
+      color: var(--eui-color-text-subdued);
+      line-height: 1.5;
+    }
+
+    .theme-toggle:hover {
+      background: var(--eui-bg-subdued);
+      border-color: var(--eui-border-plain);
+    }
+
+    /* =====================================================
+       KEYBOARD HINT
+       ===================================================== */
+
+    .slide-keys-hint {
+      font-size: var(--eui-font-size-xs);
+      color: var(--eui-color-text-subdued);
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER BAR -->
+  <header class="slide-header">
+    <span class="slide-header-title"><!-- DECK TITLE --></span>
+    <div class="slide-header-controls">
+      <span class="slide-keys-hint">← → Space</span>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">◐ Theme</button>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="slide-progress-bar" id="progress-bar"></div>
+
+  <!-- SLIDE DECK — replace this content -->
+  <div class="slide-deck" id="slide-deck">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide slide--title is-active" data-slide="1">
+      <div class="slide-inner">
+        <span class="slide-eyebrow"><!-- TEAM / CONTEXT --></span>
+        <h1><!-- DECK TITLE --></h1>
+        <p class="slide-subtitle"><!-- Subtitle: one-line framing --></p>
+        <p class="slide-meta"><!-- Author · Date · Audience --></p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Content example -->
+    <div class="slide slide--content" data-slide="2">
+      <div class="slide-inner">
+        <div class="slide-heading">
+          <span class="slide-label"><!-- optional label like "Problem" --></span>
+          <h2><!-- Slide heading --></h2>
+        </div>
+        <div class="slide-body">
+          <ul>
+            <li><!-- Bullet one --></li>
+            <li><!-- Bullet two --></li>
+            <li><!-- Bullet three --></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add more slides here. See SLIDES_PATTERNS.md for recipes. -->
+
+  </div><!-- /.slide-deck -->
+
+  <!-- FOOTER CONTROLS -->
+  <footer class="slide-footer">
+    <button class="slide-nav-btn" id="prev-btn" disabled>&#8592; Prev</button>
+    <span class="slide-counter" id="counter">1 / 1</span>
+    <button class="slide-nav-btn" id="next-btn">Next &#8594;</button>
+  </footer>
+
+  <!-- SLIDESHOW CONTROLLER -->
+  <script>
+    (function () {
+      var THEME_KEY = 'eui-slides-theme';
+      var html = document.documentElement;
+
+      // Theme toggle
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved) html.setAttribute('data-theme', saved);
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      // Slides
+      var slides   = Array.from(document.querySelectorAll('.slide'));
+      var total    = slides.length;
+      var current  = 0;
+
+      var prevBtn  = document.getElementById('prev-btn');
+      var nextBtn  = document.getElementById('next-btn');
+      var counter  = document.getElementById('counter');
+      var progress = document.getElementById('progress-bar');
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+
+        var prev = slides[current];
+        var next = slides[index];
+        var direction = index > current ? 1 : -1;
+
+        // Prepare the incoming slide off-screen
+        next.style.transition = 'none';
+        next.style.opacity    = '0';
+        next.style.transform  = direction > 0 ? 'translateX(48px)' : 'translateX(-48px)';
+        next.classList.remove('is-active', 'is-behind');
+
+        // Trigger reflow so the prep styles apply before transition starts
+        void next.offsetWidth;
+        next.style.transition = '';
+
+        // Exit current slide
+        prev.classList.remove('is-active');
+        prev.classList.add('is-behind');
+        if (direction < 0) {
+          // Going backward: current exits to the right
+          prev.style.transform = 'translateX(48px)';
+          prev.style.opacity   = '0';
+        }
+
+        // Activate next slide
+        next.classList.add('is-active');
+
+        // Clean up the exiting slide after transition
+        setTimeout(function () {
+          prev.classList.remove('is-behind');
+          prev.style.transform = '';
+          prev.style.opacity   = '';
+        }, 320);
+
+        current = index;
+        updateUI();
+      }
+
+      function updateUI() {
+        counter.textContent = (current + 1) + ' / ' + total;
+        prevBtn.disabled    = current === 0;
+        nextBtn.disabled    = current === total - 1;
+        progress.style.width = (((current + 1) / total) * 100) + '%';
+      }
+
+      prevBtn.addEventListener('click', function () { goTo(current - 1); });
+      nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(total - 1);
+        }
+      });
+
+      // Touch/swipe support
+      var touchStartX = 0;
+      document.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', function (e) {
+        var dx = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 50) goTo(dx > 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      updateUI();
+    })();
+  </script>
+
+  <!-- PRISM (include only when slides contain <pre><code class="language-..."> blocks)
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/autoloader/prism-autoloader.min.js"></script>
+  -->
+
+  <!-- MERMAID (include only when slides contain <pre class="mermaid"> blocks)
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    });
+  </script>
+  -->
+
+</body>
+</html>
