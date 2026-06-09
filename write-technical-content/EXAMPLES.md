@@ -58,6 +58,41 @@ Assume audience has context. No length cap - but every section earns its place.
 
 ---
 
+## Mermaid Diagrams
+
+Use a Mermaid diagram when a relationship or flow has more than ~3 arrows, or when prose
+would require the reader to mentally construct the graph themselves.
+
+**Use when:**
+- Node graphs (data flows, system topology, dependency trees)
+- Sequences with multiple actors (request/response, handshakes)
+- State machines or decision trees with branching
+
+**Skip when:**
+- A single linear sequence of 3 or fewer steps (a sentence is faster)
+- The relationship is already obvious from surrounding prose
+
+**Minimal example - flow:**
+```mermaid
+graph LR
+    Source --> Pipeline --> Router[Routing Node]
+    Router --> DestA[Destination A]
+    Router --> DestB[Destination B]
+```
+
+**Minimal example - sequence:**
+```mermaid
+sequenceDiagram
+    Agent->>Endpoint: POST /ingest
+    Endpoint->>Pipeline: process
+    Pipeline->>Elasticsearch: index
+    Elasticsearch-->>Agent: 200 OK
+```
+
+Keep node labels short. Avoid nesting subgraphs unless the grouping genuinely aids understanding.
+
+---
+
 ## Status Update / Team Communication
 
 **Structure:** What changed → what's blocked → what's next. One sentence per item. ≤ 150 words.
